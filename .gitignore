@@ -1,0 +1,13 @@
+node_modules/
+verificacao/*
+!verificacao/.gitkeep
+*.log
+.env*
+.DS_Store
+Thumbs.db
+
+# imagens de trabalho: refeitas pelos scripts de producao/
+assets/
+
+# fotos originais das latas: os endereços oficiais estão em referencias/FONTES.md
+referencias/*.png

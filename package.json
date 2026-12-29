@@ -1,0 +1,15 @@
+{
+  "name": "red-bull-conceito",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site conceito, não oficial: uma lata atravessa quatro esportes radicais conforme a rolagem.",
+  "scripts": {
+    "test": "node producao/testes.mjs && node producao/testes-chao.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jost": "^6.0.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  }
+}
