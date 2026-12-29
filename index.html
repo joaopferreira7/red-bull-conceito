@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!--
+  Ideia: a lata é a atleta e atravessa quatro esportes radicais.
+  Pico: ela dispara na diagonal e rasga o cenário; o próximo esporte aparece pelo rasgo.
+  Movimento-assinatura: "Escolha seu voo" (esporte + sabor, e a lata decola).
+  Teste sem ler: ver BRIEF.md
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red Bull te dá asaaas · site conceito</title>
+  <meta name="description" content="Uma lata, quatro esportes radicais: céu, neve, deserto e mar. Site conceito, não oficial.">
+  <meta name="theme-color" content="#1a0f5c">
+  <script>
+    // "vivo" = a travessia animada. Sem JavaScript ou com "reduzir movimento", a página fica completa e parada.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js", "vivo");
+    else document.documentElement.classList.add("js");
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f63'/%3E%3Cpath d='M6 24 18 6h8L14 24z' fill='%23d40b34'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="fontes/jost-latin-wght-italic.woff2" crossorigin>
+  <link rel="preload" as="image" href="img/lata-gigante.webp">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#linha">Pular a travessia</a>
+
+<header class="menu">
+  <a class="marca" href="#topo">Red Bull <span>conceito</span></a>
+  <nav aria-label="Principal">
+    <a href="#linha">Sabores</a>
+    <a href="#voo">Escolha seu voo</a>
+    <a href="#dentro">Por dentro</a>
+  </nav>
+  <a class="botao" href="https://www.redbull.com/br-pt/energydrink" target="_blank" rel="noopener">Onde encontrar</a>
+</header>
+
+<main id="topo">
+
+  <!-- ================= A TRAVESSIA ================= -->
+  <section class="travessia" id="travessia" data-presa aria-label="A lata atravessa quatro esportes">
+    <div class="palco">
+      <canvas class="cenario" id="cenario" aria-hidden="true"></canvas>
+
+      <article class="mundo mundo--topo" data-mundo="topo">
+        <picture class="fundo"><source media="(max-aspect-ratio: 1/1)" srcset="img/cena-ceu-alto.webp"><img src="img/cena-ceu.webp" alt="" width="2560" height="1440"></picture>
+        <h1 class="asas"><span class="asas-frase">Red Bull te dá</span> <span class="asas-palavra" aria-hidden="true"><i>A</i><i>S</i><i>A</i><b></b><i>A</i><i>A</i><i>S</i></span><span class="so-leitor">asaaas</span></h1>
+        <div class="atleta"><img class="lata" data-inteiro src="img/lata-gigante.webp" alt="Lata de Red Bull Energy Drink de 250 ml, gelada" width="900" height="2250"></div>
+        <p class="topo-texto">Uma lata de 250 ml. Quatro jeitos de sair do chão.</p>
+      </article>
+
+      <article class="mundo mundo--ceu" data-mundo="ceu">
+        <picture class="fundo"><source media="(max-aspect-ratio: 1/1)" srcset="img/cena-ceu-alto.webp"><img src="img/cena-ceu.webp" alt="" loading="lazy" width="2560" height="1440"></picture>
+        <div class="atleta"><img class="equip equip--ceu" data-inteiro src="img/equip-paraquedas.webp" alt="" width="1300" height="824"><img class="lata" src="img/lata-gigante.webp" alt="A lata descendo de paraquedas acima das nuvens" loading="lazy" width="900" height="2250"></div>
+        <div class="fala"><h2>Solta <br>tudo.</h2><p>O chão ficou lá embaixo. A lata abre o paraquedas e começa a descer.</p></div>
+      </article>
+
+      <article class="mundo mundo--neve" data-mundo="neve">
+        <picture class="fundo"><source media="(max-aspect-ratio: 1/1)" srcset="img/cena-neve-alto.webp"><img src="img/cena-neve.webp" alt="" loading="lazy" width="2560" height="1440"></picture>
+        <div class="atleta"><img class="equip equip--neve" data-inteiro src="img/equip-snowboard.webp" alt="" width="1500" height="390"><img class="lata" src="img/lata-gigante.webp" alt="A lata descendo a montanha de snowboard" loading="lazy" width="900" height="2250"></div>
+        <div class="fala"><h2>Corta <br>a neve.</h2><p>Prancha de lado, borda cravada. Cada curva levanta uma parede branca.</p></div>
+      </article>
+
+      <article class="mundo mundo--deserto" data-mundo="deserto">
+        <picture class="fundo"><source media="(max-aspect-ratio: 1/1)" srcset="img/cena-deserto-alto.webp"><img src="img/cena-deserto.webp" alt="" loading="lazy" width="2560" height="1440"></picture>
+        <div class="atleta"><img class="equip equip--deserto" data-inteiro src="img/equip-bike.webp" alt="" width="1500" height="915"><img class="lata" src="img/lata-gigante.webp" alt="A lata pedalando uma mountain bike no cânion" loading="lazy" width="900" height="2250"></div>
+        <div class="fala"><h2>Come <br>poeira.</h2><p>Trilha seca, pedra solta, nenhuma sombra. Melhor levar gelada.</p></div>
+      </article>
+
+      <article class="mundo mundo--mar" data-mundo="mar">
+        <picture class="fundo"><source media="(max-aspect-ratio: 1/1)" srcset="img/cena-mar-alto.webp"><img src="img/cena-mar.webp" alt="" loading="lazy" width="2560" height="1440"></picture>
+        <div class="atleta"><img class="equip equip--mar" data-inteiro src="img/equip-surfe.webp" alt="" width="1500" height="256"><img class="lata" src="img/lata-gigante.webp" alt="A lata surfando dentro do tubo de uma onda" loading="lazy" width="900" height="2250"></div>
+        <div class="fala"><h2>Some <br>no tubo.</h2><p>A onda fecha por cima e só sobra uma saída: pra frente.</p></div>
+      </article>
+
+      <!-- a lata que atravessa tudo (só na versão viva) -->
+      <canvas class="particulas" id="particulas-tras" aria-hidden="true"></canvas>
+      <div class="atleta atleta--viva" id="atleta" aria-hidden="true">
+        <img class="equip equip--ceu" data-inteiro data-equip="ceu" src="img/equip-paraquedas.webp" alt="">
+        <img class="equip equip--neve" data-inteiro data-equip="neve" src="img/equip-snowboard.webp" alt="">
+        <div class="equip equip--deserto bike" data-equip="deserto"><img class="roda" src="img/bike-roda.webp" alt=""><img class="roda" src="img/bike-roda.webp" alt=""><img class="quadro" data-inteiro src="img/bike-quadro.webp" alt=""></div>
+        <img class="equip equip--mar" data-inteiro data-equip="mar" src="img/equip-surfe.webp" alt="">
+        <img class="risco" src="img/lata-risco.webp" alt="">
+        <div class="lata-luz"><img class="lata" data-inteiro src="img/lata-gigante.webp" alt="">
+          <i class="luz luz--ceu" data-luz="ceu"></i><i class="luz luz--neve" data-luz="neve"></i><i class="luz luz--deserto" data-luz="deserto"></i><i class="luz luz--mar" data-luz="mar"></i></div>
+      </div>
+      <canvas class="particulas" id="particulas-frente" aria-hidden="true"></canvas>
+
+      <nav class="rota longe" aria-label="Ir para um esporte">
+        <button type="button" data-ir="ceu">Céu</button><button type="button" data-ir="neve">Neve</button><button type="button" data-ir="deserto">Deserto</button><button type="button" data-ir="mar">Mar</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= A LINHA ================= -->
+  <section class="linha" id="linha">
+    <h2 class="titulo">Uma pra cada voo.</h2>
+    <ul class="muro" id="muro">
+      <li class="faixa" style="--cor:#0b1f63;--tinta:#fff;--i:0"><img data-inteiro src="img/lata-energy-drink.webp" alt="Lata de Red Bull Energy Drink" fetchpriority="low" width="500" height="1250"><div class="faixa-texto"><h3>Energy Drink</h3><p>O original</p><a href="#voo" data-voar="energy-drink" aria-label="Voar com a Energy Drink">Voar com ela</a></div></li>
+      <li class="faixa" style="--cor:#ffc800;--tinta:#1b1300;--i:1"><img data-inteiro src="img/lata-tropical.webp" alt="Lata de Red Bull Tropical" fetchpriority="low" width="500" height="1250"><div class="faixa-texto"><h3>Tropical</h3><p>Frutas tropicais</p><a href="#voo" data-voar="tropical" aria-label="Voar com a Tropical">Voar com ela</a></div></li>
+      <li class="faixa" style="--cor:#dd1d1a;--tinta:#fff;--i:2"><img data-inteiro src="img/lata-melancia.webp" alt="Lata de Red Bull Melancia" fetchpriority="low" width="500" height="1250"><div class="faixa-texto"><h3>Melancia</h3><p>Melancia</p><a href="#voo" data-voar="melancia" aria-label="Voar com a Melancia">Voar com ela</a></div></li>
+      <li class="faixa" style="--cor:#6fcbd8;--tinta:#04232b;--i:3"><img data-inteiro src="img/lata-ice.webp" alt="Lata de Red Bull Ice" fetchpriority="low" width="500" height="1250"><div class="faixa-texto"><h3>Ice</h3><p>Blueberry e baunilha, sem açúcar</p><a href="#voo" data-voar="ice" aria-label="Voar com a Ice">Voar com ela</a></div></li>
+      <li class="faixa" style="--cor:#ff8412;--tinta:#2a1000;--i:4"><img data-inteiro src="img/lata-pessego.webp" alt="Lata de Red Bull Pêssego" fetchpriority="low" width="500" height="1250"><div class="faixa-texto"><h3>Pêssego</h3><p>Morango e pêssego</p><a href="#voo" data-voar="pessego" aria-label="Voar com a Pêssego">Voar com ela</a></div></li>
+      <li class="faixa" style="--cor:#5cb82c;--tinta:#0a1f02;--i:5"><img data-inteiro src="img/lata-melao.webp" alt="Lata de Red Bull Melão" fetchpriority="low" width="500" height="1250"><div class="faixa-texto"><h3>Melão</h3><p>Maracujá e melão</p><a href="#voo" data-voar="melao" aria-label="Voar com a Melão">Voar com ela</a></div></li>
+      <li class="faixa" style="--cor:#0a86d1;--tinta:#00141f;--i:6"><img data-inteiro src="img/lata-sugarfree.webp" alt="Lata de Red Bull Sugarfree" fetchpriority="low" width="500" height="1250"><div class="faixa-texto"><h3>Sugarfree</h3><p>Sem açúcar</p><a href="#voo" data-voar="sugarfree" aria-label="Voar com a Sugarfree">Voar com ela</a></div></li>
+      <li class="faixa" style="--cor:#a9c9ee;--tinta:#0a1a40;--i:7"><img data-inteiro src="img/lata-zero.webp" alt="Lata de Red Bull Zero" fetchpriority="low" width="500" height="1250"><div class="faixa-texto"><h3>Zero</h3><p>Zero açúcar</p><a href="#voo" data-voar="zero" aria-label="Voar com a Zero">Voar com ela</a></div></li>
+    </ul>
+  </section>
+
+  <!-- ================= ESCOLHA SEU VOO ================= -->
+  <section class="voo" id="voo" data-esporte="mar" data-sabor="tropical">
+    <div class="voo-fundos" aria-hidden="true">
+      <picture class="voo-fundo ativo" data-e="mar"><source media="(max-aspect-ratio: 1/1)" srcset="img/cena-mar-alto.webp"><img src="img/cena-mar.webp" alt="" loading="lazy"></picture>
+      <picture class="voo-fundo" data-e="ceu"><source media="(max-aspect-ratio: 1/1)" srcset="img/cena-ceu-alto.webp"><img src="img/cena-ceu.webp" alt="" loading="lazy"></picture>
+      <picture class="voo-fundo" data-e="neve"><source media="(max-aspect-ratio: 1/1)" srcset="img/cena-neve-alto.webp"><img src="img/cena-neve.webp" alt="" loading="lazy"></picture>
+      <picture class="voo-fundo" data-e="deserto"><source media="(max-aspect-ratio: 1/1)" srcset="img/cena-deserto-alto.webp"><img src="img/cena-deserto.webp" alt="" loading="lazy"></picture>
+    </div>
+    <canvas class="particulas" id="particulas-voo" aria-hidden="true"></canvas>
+    <div class="voo-cena">
+      <div class="atleta" id="voo-atleta">
+        <img class="equip equip--ceu" data-inteiro data-equip="ceu" src="img/equip-paraquedas.webp" alt="" loading="lazy">
+        <img class="equip equip--neve" data-inteiro data-equip="neve" src="img/equip-snowboard.webp" alt="" loading="lazy">
+        <img class="equip equip--deserto" data-inteiro data-equip="deserto" src="img/equip-bike.webp" alt="" loading="lazy">
+        <img class="equip equip--mar" data-inteiro data-equip="mar" src="img/equip-surfe.webp" alt="" loading="lazy">
+        <img class="lata" id="voo-lata" data-inteiro src="img/lata-tropical.webp" alt="Lata de Red Bull Tropical na prancha de surfe" loading="lazy" width="500" height="1250">
+      </div>
+    </div>
+    <div class="voo-painel">
+      <h2>Escolha seu voo.</h2>
+      <p class="voo-rotulo" id="r-esporte">Onde</p>
+      <div class="esportes" role="group" aria-labelledby="r-esporte">
+        <button type="button" data-e="ceu" aria-pressed="false">Céu</button><button type="button" data-e="neve" aria-pressed="false">Neve</button><button type="button" data-e="deserto" aria-pressed="false">Deserto</button><button type="button" data-e="mar" aria-pressed="true">Mar</button>
+      </div>
+      <p class="voo-rotulo" id="r-sabor">Com qual</p>
+      <div class="sabores" id="sabores" role="group" aria-labelledby="r-sabor">
+        <button type="button" data-s="energy-drink" data-nome="Energy Drink" aria-pressed="false" aria-label="Energy Drink"><img src="img/lata-energy-drink.webp" alt="" loading="lazy"></button>
+        <button type="button" data-s="tropical" data-nome="Tropical" aria-pressed="true" aria-label="Tropical"><img src="img/lata-tropical.webp" alt="" loading="lazy"></button>
+        <button type="button" data-s="melancia" data-nome="Melancia" aria-pressed="false" aria-label="Melancia"><img src="img/lata-melancia.webp" alt="" loading="lazy"></button>
+        <button type="button" data-s="ice" data-nome="Ice" aria-pressed="false" aria-label="Ice"><img src="img/lata-ice.webp" alt="" loading="lazy"></button>
+        <button type="button" data-s="pessego" data-nome="Pêssego" aria-pressed="false" aria-label="Pêssego"><img src="img/lata-pessego.webp" alt="" loading="lazy"></button>
+        <button type="button" data-s="melao" data-nome="Melão" aria-pressed="false" aria-label="Melão"><img src="img/lata-melao.webp" alt="" loading="lazy"></button>
+        <button type="button" data-s="sugarfree" data-nome="Sugarfree" aria-pressed="false" aria-label="Sugarfree"><img src="img/lata-sugarfree.webp" alt="" loading="lazy"></button>
+        <button type="button" data-s="zero" data-nome="Zero" aria-pressed="false" aria-label="Zero"><img src="img/lata-zero.webp" alt="" loading="lazy"></button>
+      </div>
+      <p class="voo-resumo" id="voo-resumo" aria-live="polite">Tropical no tubo.</p>
+      <div class="voo-acoes">
+        <button type="button" class="botao" id="decolar">Decolar</button>
+        <a class="botao botao--claro" href="https://www.redbull.com/br-pt/energydrink" target="_blank" rel="noopener">Onde encontrar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= POR DENTRO ================= -->
+  <section class="dentro" id="dentro" data-presa>
+    <div class="dentro-palco">
+    <h2 class="titulo">O que tem na lata.</h2>
+    <div class="dentro-grade">
+      <dl class="fatos fatos--esq">
+        <div><dt>Cafeína</dt><dd><strong>80 mg</strong> <span>Mais ou menos o que tem numa xícara de café.</span></dd></div>
+        <div><dt>Açúcares</dt><dd><strong>27 g</strong> <span>Quer sem? A Zero, a Sugarfree e a Ice não levam açúcar.</span></dd></div>
+      </dl>
+      <div class="dentro-caixa"><img class="dentro-lata" id="dentro-lata" data-inteiro src="img/lata-gigante.webp" alt="Lata de Red Bull Energy Drink de frente" loading="lazy" width="900" height="2250">
+        <canvas class="raio" id="raio" aria-hidden="true"></canvas><img class="raio-luz" id="raio-luz" src="img/raio-luz.webp" alt="" loading="lazy" width="900" height="220"></div>
+      <dl class="fatos fatos--dir">
+        <div><dt>Vitaminas do grupo&nbsp;B</dt><dd><strong>B3, B5, B6, B12</strong> <span>Contribuem para a redução do cansaço e da fadiga.</span></dd></div>
+        <div><dt>Taurina</dt><dd><strong>Aminoácido</strong> <span>Aparece naturalmente no corpo humano e na dieta do dia a dia.</span></dd></div>
+      </dl>
+    </div>
+    <p class="fonte">Valores por lata de 250 ml de Red Bull Energy Drink, segundo o <a href="https://www.redbull.com/br-pt/energydrink/products/red-bull-energy-drink-ingredients-list" target="_blank" rel="noopener">site oficial da marca</a> em dezembro de 2026.</p>
+    </div>
+  </section>
+
+  <!-- ================= FECHO ================= -->
+  <section class="fecho" id="fecho">
+    <picture class="fundo"><source media="(max-aspect-ratio: 1/1)" srcset="img/cena-ceu-alto.webp"><img src="img/cena-ceu.webp" alt="" loading="lazy"></picture>
+    <div class="fecho-texto">
+      <h2>O próximo <br>salto é seu.</h2>
+      <a class="botao botao--grande" href="https://www.redbull.com/br-pt/energydrink" target="_blank" rel="noopener">Onde encontrar</a>
+    </div>
+    <canvas class="fumaca" id="fumaca" aria-hidden="true"></canvas>
+    <div class="esquadrilha" id="esquadrilha">
+      <img data-inteiro data-fumo="#a9c9ee" src="img/lata-zero.webp" alt="Red Bull Zero" loading="lazy" width="500" height="1250">
+      <img data-inteiro data-fumo="#5cb82c" src="img/lata-melao.webp" alt="Red Bull Melão" loading="lazy" width="500" height="1250">
+      <img data-inteiro data-fumo="#ffc800" src="img/lata-tropical.webp" alt="Red Bull Tropical" loading="lazy" width="500" height="1250">
+      <img data-inteiro data-fumo="#2450d8" src="img/lata-energy-drink.webp" alt="Red Bull Energy Drink" loading="lazy" width="500" height="1250">
+      <img data-inteiro data-fumo="#dd1d1a" src="img/lata-melancia.webp" alt="Red Bull Melancia" loading="lazy" width="500" height="1250">
+      <img data-inteiro data-fumo="#6fcbd8" src="img/lata-ice.webp" alt="Red Bull Ice" loading="lazy" width="500" height="1250">
+      <img data-inteiro data-fumo="#ff8412" src="img/lata-pessego.webp" alt="Red Bull Pêssego" loading="lazy" width="500" height="1250">
+      <img data-inteiro data-fumo="#0a86d1" src="img/lata-sugarfree.webp" alt="Red Bull Sugarfree" loading="lazy" width="500" height="1250">
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p><strong>Site conceito, não oficial.</strong> Feito como estudo de design, sem ligação com a Red Bull GmbH. Red Bull, o logotipo e as embalagens são marcas da Red Bull GmbH. As latas vêm do site oficial; cenários e equipamentos são imagens ilustrativas.</p>
+  <a href="#topo">Voltar ao céu</a>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
